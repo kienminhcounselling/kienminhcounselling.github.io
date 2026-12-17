@@ -664,3 +664,48 @@ body { background: #f8faf8; }
 @media (max-width: 820px) { #km-site .image-trigger-btn img { width: 100px; height: 100px; } }
 @media (max-width: 450px) { #km-site .image-trigger-btn img { width: 120px; height: 120px; } }
 
+
+/* Thanh mục lục gọn gàng trên thiết bị di động */
+#km-site .mobile-menu-toggle { display: none; }
+#km-site .policy-page-header h1 { color: var(--heading-green); font-size: 1.65rem; line-height: 1.3; margin-bottom: 6px; }
+#km-site .policy-page-header p { text-align: left; }
+#km-site .policy-page-header .back-link { margin-bottom: 16px; }
+#km-site .policy-site, #km-site.policy-site { min-height: 100vh; }
+#km-site.policy-site .content-main h3 { color: var(--heading-green); font-size: 1rem; margin: 14px 0 6px; }
+#km-site .site-footer .wp-footlinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 9px; line-height: 1.5; }
+@media (max-width: 820px) {
+    #km-site .sidebar-nav {
+        position: sticky; top: 0; z-index: 20;
+        padding: 0; background: var(--bg-page);
+        border-bottom: 1px solid var(--border-line);
+    }
+    #km-site .nav-container { position: relative; }
+    #km-site .nav-container.has-mobile-toggle .mobile-menu-toggle {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; min-height: 50px; padding: 0 18px;
+        border: 0; background: transparent; color: var(--heading-green);
+        text-align: left; font-family: inherit; font-size: 0.95rem;
+        font-weight: 600; cursor: pointer;
+    }
+    #km-site .mobile-menu-icon {
+        width: 18px; height: 14px; flex-shrink: 0; position: relative;
+        border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    }
+    #km-site .mobile-menu-icon::after { content: ''; position: absolute; height: 1.5px; background: currentColor; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
+    #km-site .mobile-menu-chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-left: auto; margin-right: 3px; margin-top: -3px; transition: transform 150ms ease; }
+    #km-site .nav-container[data-menu-open="true"] .mobile-menu-chevron { transform: rotate(225deg); margin-top: 3px; }
+    #km-site .nav-container.has-mobile-toggle .nav-links {
+        display: none; position: absolute; left: 0; right: 0; top: 100%;
+        z-index: 21; margin: 0; padding: 10px 14px 14px; border: 0;
+        border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line);
+        background: var(--card-bg); box-shadow: 0 6px 14px rgba(27, 67, 50, 0.10);
+        max-height: min(65vh, 440px); overflow-y: auto; overscroll-behavior: contain;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px;
+    }
+    #km-site .nav-container.has-mobile-toggle[data-menu-open="true"] .nav-links { display: grid; }
+    #km-site .nav-container.has-mobile-toggle .nav-links a { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 8px; font-size: 0.94rem; border-radius: 4px; line-height: 1.45; white-space: normal; }
+    #km-site .nav-container.has-mobile-toggle .nav-links a:hover, #km-site .nav-container.has-mobile-toggle .nav-links a:focus-visible { background: var(--sub-card-bg); transform: none; }
+    #km-site .mobile-menu-toggle:focus-visible { outline: 2px solid var(--border-accent); outline-offset: -3px; }
+    #km-site .km-panel { scroll-margin-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #km-site .mobile-menu-chevron { transition: none; } }
